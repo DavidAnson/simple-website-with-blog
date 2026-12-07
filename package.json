@@ -4,6 +4,7 @@
   "description": "A simple website that includes a blog",
   "private": true,
   "main": "app.js",
+  "type": "commonjs",
   "author": "David Anson (https://dlaa.me/)",
   "license": "MIT",
   "homepage": "https://github.com/DavidAnson/simple-website-with-blog",
@@ -34,7 +35,8 @@
     "webhint-invoke": "xvfb-run hint http://localhost:3000/ && xvfb-run hint http://localhost:3000/blog",
     "webhint-run-photo": "start-server-and-test 'npm run photo' 3000 'npm run webhint-invoke'",
     "webhint-run-text": "start-server-and-test 'npm run text' 3000 'npm run webhint-invoke'",
-    "webhint-view": "serve /workspaces/simple-website-with-blog/hint-report"
+    "webhint-view": "serve /workspaces/simple-website-with-blog/hint-report",
+    "zip-for-aws-lambda-web-functions": "git clean -dfx && npm install --omit dev && zip -9rX simple-website-with-blog.zip package.json post-schema.json *.js node_modules sites"
   },
   "engines": {
     "node": ">=16"

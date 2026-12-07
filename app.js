@@ -1,6 +1,6 @@
 "use strict";
 
-const {port, acmeChallenge, redirectToHttps, siteRoot} = require("./config");
+const {hostname, port, acmeChallenge, redirectToHttps, siteRoot} = require("./config");
 const compression = require("compression");
 const express = require("express");
 const helmet = require("helmet");
@@ -137,8 +137,8 @@ app.use((err, req, res, next) => {
 blog["postsLoaded"].
   then(() => {
     // Start server
-    app.listen(port, () => {
+    app.listen(port, hostname, () => {
       // eslint-disable-next-line no-console
-      console.log(`simple-website-with-blog listening on http://localhost:${port}/`);
+      console.log(`simple-website-with-blog listening on http://${hostname}:${port}/`);
     });
   });
