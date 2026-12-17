@@ -50,6 +50,7 @@ export default [
       "unicorn/consistent-arrow-return-style": "off",
       "unicorn/name-replacements": [ "error", { "replacements": { "err": false, "props": false, "req": false, "res": false } } ],
       "unicorn/no-array-callback-reference": "off",
+      "unicorn/no-magic-escape-sequences": "off",
       "unicorn/no-null": "off",
       "unicorn/no-this-outside-of-class": "off",
       "unicorn/no-unreadable-array-destructuring": "off",
