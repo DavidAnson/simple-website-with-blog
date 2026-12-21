@@ -62,7 +62,8 @@ export default [
       "unicorn/prefer-string-raw": "off",
       "unicorn/prefer-temporal": "off",
       "unicorn/prefer-top-level-await": "off",
-      "unicorn/prevent-abbreviations": "off"
+      "unicorn/prevent-abbreviations": "off",
+      "unicorn/single-line-block-comment-style": [ "error", "multiline", { "ignore": [ /^@type(?:def)? /u ] } ]
     }
   },
   {

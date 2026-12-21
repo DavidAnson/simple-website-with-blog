@@ -1,6 +1,6 @@
 "use strict";
 
-const {hostname, port, acmeChallenge, redirectToHttps, siteRoot} = require("./config");
+const {acmeChallenge, redirectToHttps, siteRoot} = require("./config");
 const compression = require("compression");
 const express = require("express");
 const helmet = require("helmet");
@@ -133,12 +133,29 @@ app.use((err, req, res, next) => {
   res.sendStatus(500);
 });
 
+/* eslint-disable no-console */
+const {hostname, port, path} = require("./config");
+
 // eslint-disable-next-line dot-notation
 blog["postsLoaded"].
   then(() => {
     // Start server
-    app.listen(port, hostname, () => {
-      // eslint-disable-next-line no-console
-      console.log(`simple-website-with-blog listening on http://${hostname}:${port}/`);
-    });
+    if (hostname && port) {
+      app.listen(port, hostname, (error) => {
+        if (error) { throw error; }
+        console.log(`simple-website-with-blog listening on http://${hostname}:${port}/`);
+      });
+    } else if (port) {
+      app.listen(port, (error) => {
+        if (error) { throw error; }
+        console.log(`simple-website-with-blog listening on http://localhost:${port}/`);
+      });
+    } else if (path) {
+      app.listen(path, (error) => {
+        if (error) { throw error; }
+        console.log(`simple-website-with-blog listening on ${path}`);
+      });
+    } else {
+      throw new Error(`Unable to listen on "${hostname}"/"${port}"/"${path}"`);
+    }
   });
