@@ -36,7 +36,7 @@
     "webhint-run-photo": "start-server-and-test 'npm run photo' 3000 'npm run webhint-invoke'",
     "webhint-run-text": "start-server-and-test 'npm run text' 3000 'npm run webhint-invoke'",
     "webhint-view": "serve /workspaces/simple-website-with-blog/hint-report",
-    "zip-for-aws-lambda-web-functions": "git clean -dfx && npm install --omit dev && zip -9rX simple-website-with-blog.zip package.json post-schema.json *.js node_modules sites"
+    "zip-for-aws-lambda-web-functions": "git clean -dfx && npm install --omit dev && zip -9rX $(jq --raw-output \".name\" package.json)-$(date \"+%Y%m%d%H%M%S\").zip package.json post-schema.json *.js node_modules sites"
   },
   "engines": {
     "node": ">=22"
