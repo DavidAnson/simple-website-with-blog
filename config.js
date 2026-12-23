@@ -33,6 +33,7 @@ module.exports = {
   path,
   "acmeChallenge": process.env.SWWB_ACME_CHALLENGE || "",
   "hostnameToken": process.env.SWWB_HOSTNAME_TOKEN || "_SWWB_HOST_",
+  "publicHostname": process.env.SWWB_PUBLIC_HOSTNAME || "",
   "redirectToHttps": process.env.SWWB_REDIRECT_TO_HTTPS || false,
   "showFuturePosts": process.env.SWWB_SHOW_FUTURE_POSTS || false,
   "siteRoot": process.env.SWWB_SITE_ROOT || "./sites/sample-text"

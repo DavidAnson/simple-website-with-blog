@@ -2,7 +2,7 @@
 
 /* eslint-disable unicorn/name-replacements */
 
-const {hostnameToken, showFuturePosts, redirectToHttps, siteRoot} = require("./config");
+const {hostnameToken, publicHostname, showFuturePosts, redirectToHttps, siteRoot} = require("./config");
 const {createHash, randomInt} = require("node:crypto");
 const fs = require("node:fs").promises;
 const path = require("node:path");
@@ -61,7 +61,7 @@ const formatStringForSearch = (str) => str.replaceAll(/[\W_]+/gu, " ");
 const getSiteUrl =
   (req) => {
     const protocol = (redirectToHttps || req.secure) ? "https" : "http";
-    const host = req.headers["x-forwarded-host"] || req.headers.host;
+    const host = publicHostname || req.headers["x-forwarded-host"] || req.headers.host;
     return `${protocol}://${host}`;
   };
 
